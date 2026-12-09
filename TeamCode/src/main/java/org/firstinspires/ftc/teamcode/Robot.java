@@ -18,6 +18,10 @@ public class Robot{
     DcMotor RF;
     DcMotor RR;
 
+    DcMotor shieldMotor;
+
+
+
     //4e
     double leftTargetDistance;
     double rightTargetDistance;
@@ -30,9 +34,13 @@ public class Robot{
 
     // private ServoEx shooterMotor;
     // shooterMotor = hardwareMap.get(Servo.class, "shooterMotor");
-    public Robot( HardwareMap hardwareMap, boolean useEncoders ) {
 
-        LF = hardwareMap.dcMotor.get( LEFT_FRONT_WHEEL );
+    public Robot( HardwareMap hardwareMap, boolean useEncoders ) {
+         shieldMotor = hardwareMap.get(DcMotor.class, "shieldMotor");
+        shieldMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        shieldMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+         LF = hardwareMap.dcMotor.get( LEFT_FRONT_WHEEL );
         LF.setPower(0);
         LF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LF.setDirection(DcMotor.Direction.REVERSE);
@@ -187,91 +195,12 @@ else   {
         telemetry.addData("Status", status );
         telemetry.update();
     }
-}
-
-/*package org.firstinspires.ftc.teamcode;
-
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.Servo;
-
-@TeleOp(name="Biobuzz: Servo Snapshot", group="Linear Opmode")
-public class BiobuzzServoSnap extends LinearOpMode {
-
-    // Declare the servo object
-    private Servo myServo = null;
-    //private Servo adjustServo = null;
-
-    // Declare DC motor
-    private DcMotor spinMotor;
-
-    // Servo position variables (Scale is 0.0 to 1.0)
-    private static final double POSITION_RESET = 0.0; // Corresponds to 0 degrees
-    private static final double POSITION_MAX   = 1.0; // Corresponds to 180 degrees
-
-    // Track previous button states for edge detection
-    private boolean previousAState = false;
-    private boolean previousBState = false;
-
-    //private boolean previousXState = false;
-    //private boolean previousYState = false;
-
-    @Override
-    public void runOpMode() {
-        // 1. Hardware Mapping (Must match configuration on your control hub)
-        myServo = hardwareMap.get(Servo.class, "my_servo");
-        //adjustServo = hardwareMap.get(Servo.class, "adjustServo";
-
-        // 2. Initialize servo to starting position (0 degrees)
-        myServo.setPosition(POSITION_RESET);
-
-        telemetry.addData("Status", "Initialized. Starting position: 0");
-        telemetry.update();
-
-        waitForStart();
-
-        while (opModeIsActive()) {
-            // Read current button states
-            boolean currentAState = gamepad1.a;
-            boolean currentBState = gamepad1.b;
-            // boolean currentXState = gamepad1.x
-            // boolean currentYState = gamepad1.y
-
-            // Check if Button A was JUST pressed (Button Edge Detection)
-            if (currentAState && !previousAState) {
-                myServo.setPosition(POSITION_MAX); // Snap to 180 degrees
-            }
-
-            // Check if Button B was JUST pressed
-            if (currentBState && !previousBState) {
-                myServo.setPosition(POSITION_RESET); // Snap to 0 degrees
-            }
-
-             // Check if Button X was JUST pressed (Button Edge Detection)
-           /* if (currentXState && !previousXState) {
-                adjustServo.setPosition(0.2); // Snap to 180 degrees
-            }
-
-            // Check if Button Y was JUST pressed
-            if (currentYState && !previousYState) {
-                adjustServo.setPosition(0); // Snap to 0 degrees
-            }
-            */
- /*
-
-            // Save the current states for the next loop iteration
-            previousAState = currentAState;
-            previousBState = currentBState;
-            //previousXState = currentXState;
-            //previousYState = currentYState
-
-            // Send feedback back to the Driver Station screen
-            telemetry.addData("Servo Current Position", myServo.getPosition());
-            telemetry.addData("Controls", "A = 180 deg | B = 0 deg");
-            telemetry.update();
-        }
+    public void liftShield() {
+        //suppose to lift the big board
+        shieldMotor.setTargetPosition(500);
     }
-         // Stop the motor when the OpMode ends
-        spinMotor.setPower(0);
 }
-*/
+
+
+
+

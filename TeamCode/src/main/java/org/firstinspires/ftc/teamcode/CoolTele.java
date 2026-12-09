@@ -18,8 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 public class CoolTele extends LinearOpMode {
 
 
-    private boolean previousAState = false;
-    private boolean previousBState = false;
+
 
     public boolean reversed = false;
 
@@ -32,6 +31,8 @@ public class CoolTele extends LinearOpMode {
       //  DcMotor outtakeMotor;
       //   DcMotor intakeMotor;
 
+
+
         telemetry.addData("State", "Initializing robot hardware" );
         telemetry.update();
 
@@ -40,6 +41,7 @@ public class CoolTele extends LinearOpMode {
 
       //  outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
      //  intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
+
 
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
@@ -51,14 +53,11 @@ public class CoolTele extends LinearOpMode {
 
         while( opModeIsActive()  ) {
 
-         //   boolean currentXState = gamepad1.x;
-         //   boolean currentYState = gamepad1.y;
-/*
-            outtakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            outtakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-*/
+
+
+
+
+
             double leftStickY = -myGamepad1.getLeftStickY(); // Remember, this is reversed!
             double leftStickX = myGamepad1.getLeftStickX() * 1.1; // Counteract imperfect strafing
             double rightStickX = myGamepad1.getRightStickX();
@@ -68,23 +67,22 @@ public class CoolTele extends LinearOpMode {
             telemetry.addData("rightStick X", rightStickX);
             telemetry.update();
 
-            // Read current button states
-            boolean currentAState = gamepad1.a;
-            boolean currentBState = gamepad1.b;
+
 
             // Check if Button A was JUST pressed (Button Edge Detection)
-            if (currentAState && !previousAState) {
+            if (myGamepad1.isAPressed()) {
                 reversed = true;
             }
 
             // Check if Button B was JUST pressed
-            if (currentBState && !previousBState) {
+            if (myGamepad1.isBPressed()) {
                 reversed = false;
             }
 
-            // Save the current states for the next loop iteration
-            previousAState = currentAState;
-            previousBState = currentBState;
+            if (myGamepad1.isXPressed()){
+                driveTrain.liftShield();
+            }
+
 
             driveTrain.drive(leftStickX, rightStickX, leftStickY, reversed);
         /*

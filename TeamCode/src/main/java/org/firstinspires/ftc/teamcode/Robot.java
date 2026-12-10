@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -37,8 +38,7 @@ public class Robot{
 
     public Robot( HardwareMap hardwareMap, boolean useEncoders ) {
          shieldMotor = hardwareMap.get(DcMotor.class, "shieldMotor");
-        shieldMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        shieldMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
 
          LF = hardwareMap.dcMotor.get( LEFT_FRONT_WHEEL );
         LF.setPower(0);
@@ -195,9 +195,27 @@ else   {
         telemetry.addData("Status", status );
         telemetry.update();
     }
-    public void liftShield() {
+    public void liftShield(boolean isLift) {
         //suppose to lift the big board
-        shieldMotor.setTargetPosition(500);
+        if (isLift) {
+            shieldMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+            shieldMotor.setTargetPosition(230);
+        }
+        else {
+            shieldMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+            shieldMotor.setTargetPosition(0);
+        }
+
+        shieldMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        shieldMotor.setPower(0.1);
+
+       if (!shieldMotor.isBusy()){
+           shieldMotor.setPower(0);
+           shieldMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+       }
+
+
+
     }
 }
 

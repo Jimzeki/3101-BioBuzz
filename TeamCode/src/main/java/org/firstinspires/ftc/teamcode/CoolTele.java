@@ -21,6 +21,7 @@ public class CoolTele extends LinearOpMode {
 
 
     public boolean reversed = false;
+    public boolean isLift = true;
 
 
 
@@ -71,7 +72,7 @@ public class CoolTele extends LinearOpMode {
 
             // Check if Button A was JUST pressed (Button Edge Detection)
             if (myGamepad1.isAPressed()) {
-                reversed = true;
+                reversed = !reversed;
             }
 
             // Check if Button B was JUST pressed
@@ -80,29 +81,12 @@ public class CoolTele extends LinearOpMode {
             }
 
             if (myGamepad1.isXPressed()){
-                driveTrain.liftShield();
+                driveTrain.liftShield(isLift);
+                isLift = !isLift;
             }
 
 
             driveTrain.drive(leftStickX, rightStickX, leftStickY, reversed);
-        /*
-            // Check if Button Y was JUST pressed (Button Edge Detection)
-            if (currentYState && !previousYState) {
-                intakeMotor.setPower(1); // Max speed
-                outtakeMotor.setPower(0.2); // Slower speed
-            }
-
-            // Check if Button X was JUST pressed
-            if (currentXState && !previousXState) {
-                intakeMotor.setPower(0);
-                outtakeMotor.setPower(0); // Turn off
-            }
-
-            // Save the current states for the next loop iteration
-            previousYState = currentYState;
-            previousXState = currentXState;
-
-*/
 
 
 
